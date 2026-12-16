@@ -1,0 +1,19 @@
+{
+  "name": "tech-debt-night-shift",
+  "version": "1.0.0",
+  "description": "Tech Debt & Docs Drift night shift automation using @future-agi/omega framework",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "agent1": "node src/agent1.js",
+    "agent2": "node src/agent2.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "^1.4.2",
+    "@future-agi/omega-memory": "^1.4.2",
+    "@future-agi/omega-sdk": "^1.4.2",
+    "dotenv": "^16.4.5"
+  }
+}

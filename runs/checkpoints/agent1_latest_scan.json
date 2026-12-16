@@ -1,0 +1,52 @@
+{
+  "timestamp": "2026-12-16T20:25:59.661Z",
+  "data": {
+    "timestamp": "2026-12-16T20:25:59.661Z",
+    "targetRepo": ".",
+    "issues": [
+      {
+        "file": "README.md",
+        "type": "TODO_ISSUE",
+        "message": "Unresolved TODO found in code"
+      },
+      {
+        "file": "src/agent1.js",
+        "type": "TODO_ISSUE",
+        "message": "Unresolved TODO found in code"
+      }
+    ],
+    "codeSmells": [
+      {
+        "file": "README.md",
+        "type": "CONSOLE_LOG",
+        "message": "console.log usage in production code"
+      },
+      {
+        "file": "src/agent1.js",
+        "type": "CONSOLE_LOG",
+        "message": "console.log usage in production code"
+      },
+      {
+        "file": "src/agent2.js",
+        "type": "CONSOLE_LOG",
+        "message": "console.log usage in production code"
+      },
+      {
+        "file": "src/index.js",
+        "type": "CONSOLE_LOG",
+        "message": "console.log usage in production code"
+      },
+      {
+        "file": "src/memory-wrapper.js",
+        "type": "CONSOLE_LOG",
+        "message": "console.log usage in production code"
+      },
+      {
+        "file": "src/sdk-wrapper.js",
+        "type": "CONSOLE_LOG",
+        "message": "console.log usage in production code"
+      }
+    ],
+    "docsDrift": []
+  }
+}

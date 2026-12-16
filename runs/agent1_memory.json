@@ -1,0 +1,19 @@
+{
+  "memories": [
+    {
+      "key": "last_scan",
+      "value": "runs/checkpoints/agent1_latest_scan.json",
+      "timestamp": "2026-12-16T19:57:11.093Z"
+    },
+    {
+      "key": "last_scan",
+      "value": "runs/checkpoints/agent1_latest_scan.json",
+      "timestamp": "2026-12-16T20:04:09.071Z"
+    },
+    {
+      "key": "last_scan",
+      "value": "runs/checkpoints/agent1_latest_scan.json",
+      "timestamp": "2026-12-16T20:25:59.669Z"
+    }
+  ]
+}
