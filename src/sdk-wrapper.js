@@ -8,14 +8,20 @@ export class OmegaSDKWrapper {
     this.apiKey = apiKey;
   }
   async callTirionPrompt(promptText, targetRepo = '../WSA-Internship-Project') {
-    const tirionCmd = process.env.TIRION_PATH || 'tirion';
+    const tirionCmd = process.env.TIRION_PATH || '/home/chetana/.tirion/bin/tirion';
     console.log(`[OmegaSDK] Executing real tirion CLI in ${targetRepo} with prompt: "${promptText.substring(0, 60)}..."`);
     try {
       const result = spawnSync(tirionCmd, ['--prompt', promptText], {
         cwd: path.resolve(targetRepo),
         timeout: 180000,
         encoding: 'utf8',
-        env: { ...process.env, TIRION_NETWORK: '1', TIRION_BUILD_BASE_MODEL: 'gemini-3.5-flash-lite', GEMINI_API_KEY: process.env.GEMINI_API_KEY || '' }
+        env: {
+          ...process.env,
+          PATH: '/usr/local/bin:/usr/bin:/bin',
+          TIRION_NETWORK: '1',
+          TIRION_BUILD_BASE_MODEL: 'gemini-3.5-flash-lite',
+          GEMINI_API_KEY: process.env.GEMINI_API_KEY || ''
+        }
       });
 
       if (result.error) {

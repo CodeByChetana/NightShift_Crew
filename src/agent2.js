@@ -9,7 +9,7 @@ export class Agent2FixerRunner {
   constructor() {
     this.checkpointer = new Checkpointer('./runs/checkpoints');
     this.omegaSDK = new OmegaSDK(process.env.GEMINI_API_KEY || 'gemini-3.5-flash-lite');
-    const intervalMs = parseInt(process.env.CYCLE_INTERVAL_MS || '600000', 10); // 10 minutes default
+    const intervalMs = Number.parseInt(process.env.CYCLE_INTERVAL_MS || '600000', 10); // 10 minutes default
     this.scheduler = new Scheduler(intervalMs);
     this.logPath = './runs/night-shift.log';
     fs.mkdirSync('runs', { recursive: true });
@@ -59,11 +59,13 @@ export class Agent2FixerRunner {
     try {
       const resolvedTarget = path.resolve(targetRepo);
       this.log(`Ensuring branch 'nightshift-fixes' in ${resolvedTarget}`);
-      const branchCheck = spawnSync('git', ['rev-parse', '--verify', 'nightshift-fixes'], { cwd: resolvedTarget, encoding: 'utf8' });
+      const gitPath = process.env.GIT_PATH || '/usr/bin/git';
+      const safeEnv = { ...process.env, PATH: '/usr/local/bin:/usr/bin:/bin' };
+      const branchCheck = spawnSync(gitPath, ['rev-parse', '--verify', 'nightshift-fixes'], { cwd: resolvedTarget, encoding: 'utf8', env: safeEnv });
       if (branchCheck.status !== 0) {
-        execSync('git checkout -b nightshift-fixes', { cwd: resolvedTarget, stdio: 'pipe' });
+        execSync(`${gitPath} checkout -b nightshift-fixes`, { cwd: resolvedTarget, stdio: 'pipe', env: safeEnv });
       } else {
-        execSync('git checkout nightshift-fixes', { cwd: resolvedTarget, stdio: 'pipe' });
+        execSync(`${gitPath} checkout nightshift-fixes`, { cwd: resolvedTarget, stdio: 'pipe', env: safeEnv });
       }
     } catch (branchErr) {
       this.log(`Branch setup warning: ${branchErr.message}`);
@@ -92,11 +94,13 @@ export class Agent2FixerRunner {
         }
 
         const resolvedTarget = path.resolve(targetRepo);
-        const statusOutput = execSync('git status --porcelain', { cwd: resolvedTarget, encoding: 'utf8' });
+        const gitPath = process.env.GIT_PATH || '/usr/bin/git';
+        const safeEnv = { ...process.env, PATH: '/usr/local/bin:/usr/bin:/bin' };
+        const statusOutput = execSync(`${gitPath} status --porcelain`, { cwd: resolvedTarget, encoding: 'utf8', env: safeEnv });
         
         let gitCommittedRecently = false;
         try {
-          const logOutput = execSync('git log -1 --since="2 minutes ago" --oneline', { cwd: resolvedTarget, encoding: 'utf8' });
+          const logOutput = execSync(`${gitPath} log -1 --since="2 minutes ago" --oneline`, { cwd: resolvedTarget, encoding: 'utf8', env: safeEnv });
           if (logOutput && logOutput.trim().length > 0) {
             gitCommittedRecently = true;
           }
@@ -110,16 +114,16 @@ export class Agent2FixerRunner {
         if (fs.existsSync(path.join(resolvedTarget, 'package.json'))) {
           const pkg = JSON.parse(fs.readFileSync(path.join(resolvedTarget, 'package.json'), 'utf8'));
           if (pkg.scripts && pkg.scripts.test) {
-            execSync('npm test', { cwd: resolvedTarget, stdio: 'pipe' });
+            execSync('npm test', { cwd: resolvedTarget, stdio: 'pipe', env: safeEnv });
           }
         }
         this.log('Verification checks passed successfully.');
 
-        execSync('git add -A', { cwd: resolvedTarget, stdio: 'pipe' });
+        execSync(`${gitPath} add -A`, { cwd: resolvedTarget, stdio: 'pipe', env: safeEnv });
         const commitMsg = `fix(nightshift): resolve ${item.type} in ${item.file} - ${item.message}`;
-        const updatedStatusOutput = execSync('git status --porcelain', { cwd: resolvedTarget, encoding: 'utf8' });
+        const updatedStatusOutput = execSync(`${gitPath} status --porcelain`, { cwd: resolvedTarget, encoding: 'utf8', env: safeEnv });
         if (updatedStatusOutput.trim().length > 0) {
-          execSync(`git commit -m "${commitMsg}"`, { cwd: resolvedTarget, stdio: 'pipe' });
+          execSync(`${gitPath} commit -m "${commitMsg}"`, { cwd: resolvedTarget, stdio: 'pipe', env: safeEnv });
           this.log(`Committed fix: ${commitMsg}`);
         }
 
