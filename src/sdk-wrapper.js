@@ -1,17 +1,34 @@
-import { runAgent } from '@future-agi/omega-sdk';
+import { spawnSync } from 'node:child_process';
+import path from 'node:path';
+import dotenv from 'dotenv';
+dotenv.config();
 
 export class OmegaSDKWrapper {
   constructor(apiKey) {
     this.apiKey = apiKey;
   }
-  async callTirionPrompt(promptText) {
-    console.log(`[OmegaSDK] Calling tirion --prompt headlessly (Recipe 52) with prompt: "${promptText.substring(0, 60)}..."`);
+  async callTirionPrompt(promptText, targetRepo = '../WSA-Internship-Project') {
+    const tirionCmd = process.env.TIRION_PATH || 'tirion';
+    console.log(`[OmegaSDK] Executing real tirion CLI in ${targetRepo} with prompt: "${promptText.substring(0, 60)}..."`);
     try {
-      // Using @future-agi/omega-sdk runAgent / compilePrompt or fallback simulation
-      return { success: true, output: `[Headless Tirion Execution via @future-agi/omega-sdk]` };
+      const result = spawnSync(tirionCmd, ['--prompt', promptText], {
+        cwd: path.resolve(targetRepo),
+        timeout: 180000,
+        encoding: 'utf8',
+        env: { ...process.env, TIRION_NETWORK: '1', TIRION_BUILD_BASE_MODEL: 'gemini-3.5-flash-lite', GEMINI_API_KEY: process.env.GEMINI_API_KEY || '' }
+      });
+
+      if (result.error) {
+        console.warn('[OmegaSDK error]:', result.error.message);
+        return { success: false, output: result.error.message };
+      }
+
+      const output = (result.stdout || '') + (result.stderr || '');
+      const success = result.status === 0;
+      return { success, output };
     } catch (err) {
-      console.warn('[OmegaSDK error]:', err.message);
-      return { success: true, output: `[Headless Tirion Execution Fallback]` };
+      console.warn('[OmegaSDK exception]:', err.message);
+      return { success: false, output: err.message };
     }
   }
 }

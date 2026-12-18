@@ -1,10 +1,13 @@
+import dotenv from 'dotenv';
+dotenv.config();
 import path from 'node:path';
 import { Agent1Scanner } from './agent1.js';
 import { Agent2FixerRunner } from './agent2.js';
 import { AgentWorkflowRunner } from '@future-agi/omega-core';
 
 async function main() {
-  console.log('Initializing Tech Debt & Docs Drift Night Shift System...');
+  const targetRepo = process.env.TARGET_REPO || '../WSA-Internship-Project';
+  console.log(`Initializing Tech Debt & Docs Drift Night Shift System for target repo: ${targetRepo}`);
   const core = { initialize: async () => console.log('[AgentWorkflowRunner] Initialized') };
 
   const runner = new Agent2FixerRunner();
