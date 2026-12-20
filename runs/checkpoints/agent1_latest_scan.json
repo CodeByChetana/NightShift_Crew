@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-12-18T18:18:47.221Z",
+  "timestamp": "2026-12-20T01:17:25.750Z",
   "data": {
-    "timestamp": "2026-12-18T18:18:47.221Z",
+    "timestamp": "2026-12-20T01:17:25.750Z",
     "targetRepo": "/home/chetana/WSA-Internship-Project",
     "issues": [
       {
@@ -10,38 +10,7 @@
         "message": "Unresolved TODO found in code"
       }
     ],
-    "codeSmells": [
-      {
-        "file": "/home/chetana/WSA-Internship-Project/Frontend/README.md",
-        "type": "CONSOLE_LOG",
-        "message": "console.log usage in production code"
-      },
-      {
-        "file": "/home/chetana/WSA-Internship-Project/Frontend/src/store/Payment/payment-action.js",
-        "type": "CONSOLE_LOG",
-        "message": "console.log usage in production code"
-      },
-      {
-        "file": "/home/chetana/WSA-Internship-Project/Frontend/src/store/PropertyDetails/propertyDetails-action.js",
-        "type": "CONSOLE_LOG",
-        "message": "console.log usage in production code"
-      },
-      {
-        "file": "/home/chetana/WSA-Internship-Project/Frontend/src/store/User/user-action.js",
-        "type": "CONSOLE_LOG",
-        "message": "console.log usage in production code"
-      },
-      {
-        "file": "/home/chetana/WSA-Internship-Project/backend/src/index.js",
-        "type": "CONSOLE_LOG",
-        "message": "console.log usage in production code"
-      },
-      {
-        "file": "/home/chetana/WSA-Internship-Project/backend/src/utils/db.js",
-        "type": "CONSOLE_LOG",
-        "message": "console.log usage in production code"
-      }
-    ],
+    "codeSmells": [],
     "docsDrift": []
   }
 }

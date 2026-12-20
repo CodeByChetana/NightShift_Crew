@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-12-19T18:46:03.549Z",
+  "data": {
+    "file": "/home/chetana/WSA-Internship-Project/Frontend/src/store/Payment/payment-action.js",
+    "type": "CONSOLE_LOG",
+    "message": "console.log usage in production code",
+    "status": "failed",
+    "error": "Tirion CLI execution failed with success=false",
+    "timestamp": "2026-12-19T18:46:03.549Z"
+  }
+}
