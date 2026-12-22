@@ -52,7 +52,7 @@ TIRION_PATH=/home/user/.tirion/bin/tirion
 TIRION_BUILD_BASE_MODEL=gemini-3.5-flash-lite
 GEMINI_API_KEY=your_gemini_api_key
 CYCLE_INTERVAL_MS=600000
-Use code with caution.
+
 
 Run the Night Shift
 
